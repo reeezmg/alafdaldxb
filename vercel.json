@@ -1,0 +1,11 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|Al-Afdal-Company-Profile.pdf).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "git": {
+    "deploymentEnabled": false
+  }
+}

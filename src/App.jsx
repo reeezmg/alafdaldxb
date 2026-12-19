@@ -1,24 +1,10 @@
-import React from 'react'
-import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Products from './components/Products'
-import ContactForm from './components/ContactForm'
-import Footer from './components/Footer'
-import SpacesGallery from './components/SpacesGallery'
-
-export default function App() {
-  return (
-    <div className="min-h-screen bg-[var(--page)] text-gray-800">
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Products />
-        <SpacesGallery />
-        <ContactForm />
-      </main>
-      <Footer />
-    </div>
-  )
-}
+import React,{useEffect} from 'react';
+import {BrowserRouter,Routes,Route,useLocation} from 'react-router-dom';
+import {Header,Footer} from './site/Shell';
+import {Home,ZPodsHome} from './site/HomePages';
+import {Collection,PodDetail,UseCases,UseDetail,Features,Rental,Studio} from './site/PodPages';
+import {Solutions,SolutionDetail,About,Projects,Resources,Contact,NotFound} from './site/CompanyPages';
+import gsap from 'gsap';
+import {pods,solutions,useCases} from './site/data';
+function Site(){const location=useLocation();useEffect(()=>{window.scrollTo(0,0);const path=location.pathname,pod=path.startsWith('/zpods');const product=pods.find(p=>path===`/zpods/collection/${p.slug}`),solution=solutions.find(s=>path===`/solutions/${s.slug}`),use=useCases.find(u=>path===`/zpods/use-cases/${u.slug}`);const titles={'/':'Bespoke Modular Spaces','/solutions':'Our Solutions','/zpods':'Private Workspaces','/zpods/collection':'The ZPods Collection','/zpods/features':'Features & Details','/zpods/use-cases':'Pod Use Cases','/zpods/studio':'3D Design Studio','/zpods/rental':'Rent a Pod','/about':'Our Story','/projects':'Project Portfolio','/resources':'Company Profile & Resources','/contact':'Discuss Your Project'};document.title=`${product?`ZPods ${product.name} - ${product.type}`:solution?solution.name:use?`ZPods for ${use.name}`:titles[path]||'Page not found'} | ${pod?'ZPods by Al Afdal':'Al Afdal'} | UAE`;const description=product?.intro||solution?.description||use?.text||(pod?'Private acoustic workspaces for calls, focus and meetings. Explore ZPods by Al Afdal in Dubai, with purchase and rental options.':'Al Afdal in Dubai: bespoke modular spaces, premium interiors, sanitation, accommodation, ZPods and container solutions.');document.querySelector('meta[name=description]')?.setAttribute('content',description);let canonical=document.querySelector('link[rel=canonical]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical);}canonical.href=`https://www.alafdaldxb.com${path}`;let ctx;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!reduced){ctx=gsap.context(()=>{gsap.fromTo('.page-intro h1,.z-hero h1,.hero-content h1,.product-hero h1',{y:45,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',clearProps:'all'});});}const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}})},{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));return()=>{observer.disconnect();ctx?.revert();};},[location.pathname]);return <><a className="skip-link" href="#main">Skip to content</a><Header/><main id="main" key={location.pathname}><Routes><Route path="/" element={<Home/>}/><Route path="/zpods" element={<ZPodsHome/>}/><Route path="/zpods/collection" element={<Collection/>}/><Route path="/zpods/collection/:slug" element={<PodDetail/>}/><Route path="/zpods/use-cases" element={<UseCases/>}/><Route path="/zpods/use-cases/:slug" element={<UseDetail/>}/><Route path="/zpods/features" element={<Features/>}/><Route path="/zpods/rental" element={<Rental/>}/><Route path="/zpods/studio" element={<Studio/>}/><Route path="/solutions" element={<Solutions/>}/><Route path="/solutions/:slug" element={<SolutionDetail/>}/><Route path="/about" element={<About/>}/><Route path="/projects" element={<Projects/>}/><Route path="/resources" element={<Resources/>}/><Route path="/contact" element={<Contact/>}/><Route path="*" element={<NotFound/>}/></Routes></main><Footer/></>}
+export default function App(){return <BrowserRouter><Site/></BrowserRouter>}

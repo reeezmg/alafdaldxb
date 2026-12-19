@@ -1,83 +1,14 @@
-import React from 'react'
-import { Mail, MapPin } from 'lucide-react'
-
+import React, { useState } from 'react';
+import { Mail, MapPin } from 'lucide-react';
 import WhatsAppIcon from './WhatsAppIcon';
-
 export default function ContactForm() {
-  return (
-    <section
-      id="contact"
-      className="contact-section py-16 sm:py-20"
-      style={{ background: "var(--primary)" }}
-    >
-      <div className="max-w-5xl mx-auto px-6 text-white">
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-
-          {/* LEFT SIDE — Contact Info */}
-          <div>
-            <p className="section-eyebrow text-white/80 mb-4">LET?S SHAPE YOUR NEXT SPACE</p>
-            <h3 className="text-3xl sm:text-4xl font-semibold tracking-tight">Get in touch</h3>
-            <p className="mt-2 opacity-90">
-              Contact us for inquiries or quotations, or chat with us on WhatsApp.
-            </p>
-
-            <div className="mt-6 space-y-4 text-sm">
-
-              <a href="https://wa.me/971586919282" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +971 58 691 9282" className="flex items-center gap-3 hover:underline">
-                <WhatsAppIcon size={18} /> +971 58 691 9282
-              </a>
-
-              <a href="https://wa.me/971564791282" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +971 56 479 1282" className="flex items-center gap-3 hover:underline">
-                <WhatsAppIcon size={18} /> +971 56 479 1282
-              </a>
-
-              <a href="mailto:sales@alafdaldxb.com" className="flex items-center gap-3 hover:underline">
-                <Mail size={18} /> sales@alafdaldxb.com
-              </a>
-
-              <div className="flex items-center gap-3">
-                <MapPin size={18} /> Ras Al Khor, Dubai, United Arab Emirates
-              </div>
-
-            </div>
-          </div>
-
-          {/* RIGHT SIDE — Form */}
-          <form className="bg-[var(--page)] p-6 sm:p-8 rounded-2xl shadow-md text-gray-800">
-            
-            <label className="block text-sm font-medium">Full name</label>
-            <input
-              className="mt-1 w-full p-3 border rounded-md"
-              placeholder="Your name"
-            />
-
-            <label className="block text-sm font-medium mt-4">Email</label>
-            <input
-              className="mt-1 w-full p-3 border rounded-md"
-              placeholder="you@company.com"
-            />
-
-            <label className="block text-sm font-medium mt-4">Message</label>
-            <textarea
-              className="mt-1 w-full p-3 border rounded-md"
-              rows={4}
-              placeholder="Tell us about your requirement"
-            ></textarea>
-
-            <div className="mt-5 text-right">
-              <button
-                type="button"
-                className="px-6 py-2 rounded-md font-semibold text-white"
-                style={{ background: "var(--primary)" }}
-              >
-                Send Message
-              </button>
-            </div>
-          </form>
-
-        </div>
-      </div>
-    </section>
-  )
+  const [ready, setReady] = useState(false);
+  function submit(event) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const body = `Name: ${form.get('name')}\nEmail: ${form.get('email')}\nRequirement: ${form.get('requirement')}\n\n${form.get('message')}`;
+    window.location.href = `mailto:sales@alafdaldxb.com?subject=${encodeURIComponent('Al Afdal project enquiry')}&body=${encodeURIComponent(body)}`;
+    setReady(true);
+  }
+  return <section id="contact" className="contact-section section-space"><div className="page-container contact-layout"><div className="contact-copy"><p className="section-eyebrow">YOUR NEXT CHAPTER STARTS HERE</p><h2>Tell us the brief.<br /><em>We'll make room.</em></h2><p>Tell us what you have in mind. We'll help bring the layout, finishes and delivery together.</p><div className="contact-links"><a href="https://wa.me/971586919282" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +971 58 691 9282"><WhatsAppIcon />+971 58 691 9282</a><a href="https://wa.me/971564791282" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +971 56 479 1282"><WhatsAppIcon />+971 56 479 1282</a><a href="mailto:sales@alafdaldxb.com"><Mail size={18} />sales@alafdaldxb.com</a><p><MapPin size={18} />Ras Al Khor, Dubai, UAE</p></div></div><form onSubmit={submit} className="enquiry-form"><h3>Let's talk about your project.</h3><p>Share a few details to get the conversation started.</p><label htmlFor="enquiry-name">Full name</label><input id="enquiry-name" name="name" autoComplete="name" placeholder="Your name" required /><label htmlFor="enquiry-email">Business email</label><input id="enquiry-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" required /><label htmlFor="enquiry-type">I'm interested in</label><select id="enquiry-type" name="requirement"><option>Bespoke modular spaces</option><option>ZPods acoustic workspaces</option><option>Sanitation & ablution</option><option>Porta cabin site offices</option><option>Labour accommodation</option><option>Rental options</option></select><label htmlFor="enquiry-message">Your project</label><textarea id="enquiry-message" name="message" rows={3} placeholder="Use, quantity, location and when you need it..." required /><button type="submit" className="button button-dark">Prepare email enquiry</button><p className="fine-print" role="status">{ready ? 'Your email app should open with your enquiry. You can also reach us directly on WhatsApp.' : 'Opens your email app with the details above. Prefer a chat? Use either WhatsApp number.'}</p></form></div></section>;
 }

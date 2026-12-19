@@ -1,28 +1,8 @@
-import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
-
+import React, { useState } from 'react';
 const spaces = [
-  { image: 'modular-office', title: 'Executive offices', description: 'Layouts, glazing and finishes shaped around your team.', alt: 'Glazed modular executive office with a meeting table' },
-  { image: 'executive-lounge', title: 'Lounges & reception', description: 'Welcoming interiors with a coordinated finish.', alt: 'Executive lounge with soft seating and timber wall finishes' },
-  { image: 'commercial-interior', title: 'Commercial interiors', description: 'From space planning to the final interior detail.', alt: 'Commercial cafe interior design concept with bespoke counter and seating' },
+  { label:'The workplace', image:'hero-architectural-scene', title:'Make space for better work.',text:'Dedicated meeting rooms and considered workspaces that bring people, light and everyday comfort together.', alt:'Architectural concept for a modular meeting space in a Dubai workplace' },
+  { label:'On site', image:'concept-site-office', title:'Keep the project moving.',text:'Porta cabin site offices, portable units and prefab modular spaces planned around the people who use them.',alt:'Prefabricated site office design concept' },
+  { label:'Private focus',image:'concept-focus-pod',title:'A little room to think.',text:'Acoustic ZPods for private calls, focused tasks and a more considered working day.',alt:'Individual acoustic workspace design concept' },
+  { label:'Welfare',image:'concept-welfare',title:'The essentials, considered.',text:'Portable toilets, showers and ablution configurations with fittings, access and service needs coordinated to your site.',alt:'Modular welfare facility design concept' },
 ];
-
-export default function SpacesGallery() {
-  return (
-    <section id="gallery" className="py-16 sm:py-20 bg-[var(--surface)]">
-      <div className="page-container">
-        <div className="section-heading">
-          <div><p className="section-eyebrow text-[var(--primary)]">SPACES WITH PURPOSE</p><h2 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight">Considered outside.<br />Comfortable within.</h2></div>
-          <p className="text-gray-600 max-w-md text-sm leading-relaxed">Explore modular offices, welcoming lounges and commercial interior possibilities from our catalogue. Every layout and finish starts with your brief.</p>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 mt-8">
-          {spaces.map(space => <article key={space.image} className="space-card">
-            <img src={`/assets/${space.image}.webp`} alt={space.alt} loading="lazy" className="w-full aspect-[4/3] object-cover" />
-            <div className="p-6"><h3 className="font-semibold text-lg">{space.title}</h3><p className="text-sm text-gray-600 mt-2 leading-relaxed">{space.description}</p><a href="#contact" className="inline-flex items-center gap-2 mt-5 text-sm font-medium text-[var(--primary)]">Discuss your space <ArrowUpRight size={16} /></a></div>
-          </article>)}
-        </div>
-        <p className="mt-5 text-xs text-gray-500">Catalogue imagery includes interior design concepts. Final layouts, finishes and fit-out scope are agreed per project.</p>
-      </div>
-    </section>
-  );
-}
+export default function SpacesGallery(){const [selected,setSelected]=useState(0);const space=spaces[selected];return <section id="gallery" className="usecase-section section-space"><div className="page-container"><div className="section-heading"><div><p className="section-eyebrow">WHERE WILL YOU MAKE SPACE?</p><h2>Different settings.<br /><em>One considered approach.</em></h2></div><p>From a busy project site to a quiet conversation, the purpose comes first. The right space follows.</p></div><div className="usecase-tabs" role="group" aria-label="Explore space settings">{spaces.map((item,index)=><button type="button" key={item.label} onClick={()=>setSelected(index)} aria-pressed={selected===index}>{item.label}</button>)}</div><div className="usecase-stage"><img src={`/assets/${space.image}.webp`} alt={space.alt} loading="lazy"/><div aria-live="polite"><p className="section-eyebrow">{space.label.toUpperCase()}</p><h3>{space.title}</h3><p>{space.text}</p><a href="#contact" className="button button-red">Discuss your space</a></div></div><p className="fine-print">Illustrative design concepts. Final layout, engineering, finish and fit-out scope are agreed per project.</p></div></section>;}
